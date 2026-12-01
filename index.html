@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون فارسی فصل دوم (درس‌های ۳ تا ۵) - پایه پنجم</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 55%, #e6fffa 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    padding-bottom: 40px;
+  }
+
+  #watermark {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-content: space-around;
+    opacity: 0.16;
+    overflow: hidden;
+  }
+  .wm-text {
+    transform: rotate(-25deg);
+    font-size: 16px;
+    font-weight: bold;
+    padding: 26px 30px;
+    color: #0f766e;
+    white-space: nowrap;
+  }
+
+  #shield, #customModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.94);
+    color: #fff;
+    z-index: 9999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+  }
+  .modal-card {
+    background: #fff;
+    color: #1e293b;
+    max-width: 420px;
+    width: 100%;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .box {
+    max-width: 680px;
+    margin: 24px auto;
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 18px;
+    border: 1px solid #ccfbf1;
+    box-shadow: 0 10px 30px rgba(15, 118, 110, 0.08);
+    position: relative;
+    z-index: 10;
+  }
+
+  .exam-header {
+    text-align: center;
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    color: #ffffff;
+    padding: 18px 16px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+  }
+  .exam-header h2 {
+    margin: 6px 0;
+    color: #ffffff;
+    font-size: 19px;
+  }
+  .exam-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #ccfbf1;
+    margin-top: 8px;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 13.5px;
+    color: #134e4a;
+  }
+
+  .progress-wrap {
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, #0d9488, #14b8a6);
+    height: 100%;
+    width: 5%;
+    transition: width 0.3s ease;
+  }
+
+  input[type="text"], textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    font-size: 15px;
+    user-select: text;
+    -webkit-user-select: text;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.8;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 13px;
+    background: #0f766e;
+    color: #fff;
+    border: none;
+    border-radius: 11px;
+    font-size: 15.5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn:hover { background: #115e59; }
+  .btn:active { transform: scale(0.99); }
+  .btn-finish { background: #15803d; }
+  .btn-finish:hover { background: #166534; }
+  .btn-secondary { background: #64748b; }
+  .btn-secondary:hover { background: #475569; }
+  .btn-warning { background: #d97706; }
+
+  .btn-reveal {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 14px;
+    touch-action: manipulation;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.22);
+  }
+  .btn-reveal:active, .btn-reveal.holding { background: #b45309; }
+
+  .single-card {
+    border: 1px solid #d1fae5;
+    background: #f8fafc;
+    padding: 20px 18px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+  .q-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .q-counter {
+    background: #0f766e;
+    color: #fff;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .lesson-badge {
+    background: #ccfbf1;
+    color: #115e59;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: bold;
+  }
+  .q-instruction {
+    font-size: 14px;
+    color: #0f766e;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .prompt-wrapper {
+    position: relative;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .q-prompt {
+    font-size: 16px;
+    font-weight: bold;
+    color: #0f172a;
+    line-height: 1.9;
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    filter: blur(7px);
+    transition: filter 0.1s ease;
+    white-space: pre-line;
+  }
+  .q-prompt.revealed { filter: none; }
+  .prompt-wm-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: rgba(15, 118, 110, 0.22);
+    transform: rotate(-10deg);
+    text-align: center;
+    padding: 8px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.15s;
+  }
+  .option-item.selected {
+    border-color: #0d9488;
+    background: #f0fdfa;
+    color: #115e59;
+  }
+  .option-item input { display: none; }
+
+  .subfields-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .subfield-row label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .rules-box {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.9;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .rules-box ul {
+    margin: 6px 0 0;
+    padding-right: 18px;
+  }
+  .inline-error {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 8px;
+    display: none;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body oncontextmenu="return false;">
+
+<div id="shield">
+  <h2>⚠️ هشدار: خروج غیرمجاز ثبت شد!</h2>
+  <p id="shieldMsg" style="line-height:1.9; max-width:440px;"></p>
+  <button class="btn" style="max-width:220px;" onclick="closeShield()">بازگشت به آزمون</button>
+</div>
+
+<div id="customModal">
+  <div class="modal-card">
+    <h3 id="modalTitle" style="margin-top:0; color:#1e293b;">تأیید</h3>
+    <p id="modalText" style="color:#475569; line-height:1.8; font-size:14.5px;"></p>
+    <div class="modal-actions">
+      <button class="btn" id="modalConfirmBtn" style="margin-top:0;">بله، ادامه می‌دهم</button>
+      <button class="btn btn-secondary" id="modalCancelBtn" style="margin-top:0;">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<div id="watermark"></div>
+
+<div class="box">
+  <div class="exam-header">
+    <div>✦ به نام خدا ✦</div>
+    <h2>آزمون فارسی فصل دوم (درس‌های ۳ تا ۵)</h2>
+    <div class="exam-meta">
+      <span>پایه: پنجم دبستان</span>
+      <span>|</span>
+      <span>دبستان: شهید دستغیب</span>
+      <span>|</span>
+      <span>آموزگار: سعید ولی‌پور</span>
+    </div>
+  </div>
+
+  <div id="step-login">
+    <div class="rules-box">
+      <strong>قوانین مهم پیش از شروع آزمون:</strong>
+      <ul>
+        <li>لطفاً لینک را با مرورگر <strong>Chrome</strong> یا <strong>Safari</strong> باز کنید.</li>
+        <li>متن سؤالات <strong>تار</strong> است؛ برای خواندن هر سؤال، دکمه نارنجی زیر آن را نگه دارید.</li>
+        <li>آزمون شامل <strong>۱۸ سؤال</strong> و زمان کل آن <strong>۴۰ دقیقه</strong> است (امکان بازگشت به سؤال قبلی وجود ندارد).</li>
+        <li>در صورت <strong>۲ بار خروج از صفحه</strong>، آزمون خودکار بسته و ارسال می‌شود.</li>
+      </ul>
+    </div>
+    <label style="font-weight:bold; display:block; margin-bottom:6px;">نام و نام خانوادگی دانش‌آموز:</label>
+    <input type="text" id="userName" placeholder="نام و نام خانوادگی خود را کامل بنویسید...">
+    <div id="loginError" class="inline-error">لطفاً نام و نام خانوادگی خود را بنویسید.</div>
+    <button class="btn" onclick="startExam()">شروع آزمون</button>
+  </div>
+
+  <div id="step-exam" class="hidden">
+    <div class="top-bar">
+      <span id="showName"></span>
+      <span style="color:#dc2626;">خروج: <span id="badCount">0</span> از ۲</span>
+      <span style="color:#0f766e;">زمان: <span id="timer">40:00</span></span>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="single-card">
+      <div class="q-badge-row">
+        <span class="q-counter" id="qCounter">سؤال ۱ از ۱۸</span>
+        <span class="lesson-badge" id="qLesson">واژه‌آموزی</span>
+      </div>
+      <div class="q-instruction" id="qInstruction"></div>
+
+      <div class="prompt-wrapper">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="prompt-wm-overlay" id="promptWmOverlay"></div>
+      </div>
+
+      <button type="button" class="btn-reveal" id="revealBtn">👁️ انگشت خود را اینجا نگه دارید تا متن سؤال واضح شود</button>
+
+      <div id="answerContainer"></div>
+    </div>
+
+    <button class="btn" id="nextBtn" onclick="handleNextClick()">ثبت پاسخ و رفتن به سؤال بعدی ⬅️</button>
+  </div>
+
+  <div id="step-end" class="hidden" style="text-align:center; padding:20px 8px;">
+    <h2 id="endTitle">⏳ در حال ارسال پاسخ‌ها برای آموزگار...</h2>
+    <p id="endMsg" style="color:#475569; line-height:1.9;"></p>
+    <div id="fallbackActions" class="hidden" style="margin-top:16px;">
+      <button class="btn btn-warning" onclick="submitToWeb3Forms(true)">🔄 تلاش مجدد برای ارسال</button>
+      <button class="btn btn-secondary" onclick="copyReportFallback()">📋 کپی متن پاسخ‌ها (برای ارسال در ایتا)</button>
+      <p id="copyStatus" style="color:#16a34a; font-weight:bold; font-size:13.5px;"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ACCESS_KEY = "40457ab5-c0f6-4580-83db-f8e8e2f33a4c";
+  const MINUTES = 40;
+  const MAX_VIOLATIONS = 2;
+
+  const allQuestions = [
+    {
+      id: 1,
+      lesson: "واژه‌آموزی",
+      type: "subfields",
+      instruction: "معنی هر یک از واژه‌های زیر را بنویسید:",
+      prompt: "۱) معلّق      ۲) موذی      ۳) کهنسال",
+      fields: [
+        { label: "معنی «معلّق»:", placeholder: "معنی را بنویسید..." },
+        { label: "معنی «موذی»:", placeholder: "معنی را بنویسید..." },
+        { label: "معنی «کهنسال»:", placeholder: "معنی را بنویسید..." }
+      ],
+      reportLabel: "معنی واژه‌ها (معلّق، موذی، کهنسال)"
+    },
+    {
+      id: 2,
+      lesson: "واژه‌آموزی (درس ۵)",
+      type: "mcq",
+      instruction: "گزینهٔ درست را انتخاب کنید:",
+      prompt: "کدام کلمه به معنی «کاهلی» است؟",
+      options: ["هوشیاری", "مقصد", "تنبلی", "مراقبت"],
+      reportLabel: "معنی کاهلی (صحیح: تنبلی)"
+    },
+    {
+      id: 3,
+      lesson: "واژه‌آموزی (درس ۵)",
+      type: "mcq",
+      instruction: "گزینهٔ درست را انتخاب کنید:",
+      prompt: "واژهٔ «خاربن» به چه معناست؟",
+      options: ["خوار و پست", "گل خار", "بوتهٔ خار", "بی‌مصرف"],
+      reportLabel: "معنی خاربن (صحیح: بوتهٔ خار)"
+    },
+    {
+      id: 4,
+      lesson: "املا",
+      type: "mcq",
+      instruction: "گزینهٔ درست را انتخاب کنید:",
+      prompt: "املای کدام کلمه درست است؟",
+      options: ["سپاسگزار", "حوس", "ساده‌گی", "بحره"],
+      reportLabel: "املای درست (صحیح: سپاسگزار)"
+    },
+    {
+      id: 5,
+      lesson: "املا",
+      type: "subfields",
+      instruction: "شکل کامل و درست هر واژه را در کادر مربوطه بنویسید:",
+      prompt: "۱) مطمـ...ـن      ۲) امپرا...ور      ۳) کا...لی      ۴) موا...بت",
+      fields: [
+        { label: "۱) مطمـ...ـن:", placeholder: "کلمه کامل را بنویسید..." },
+        { label: "۲) امپرا...ور:", placeholder: "کلمه کامل را بنویسید..." },
+        { label: "۳) کا...لی:", placeholder: "کلمه کامل را بنویسید..." },
+        { label: "۴) موا...بت:", placeholder: "کلمه کامل را بنویسید..." }
+      ],
+      reportLabel: "تکمیل املا (مطمئن، امپراتور، کاهلی، مواظبت)"
+    },
+    {
+      id: 6,
+      lesson: "درک مطلب (درس ۳)",
+      type: "mcq",
+      instruction: "درستی یا نادرستی جملهٔ زیر را مشخص کنید:",
+      prompt: "رازی وقتی چیزی را نمی‌فهمید، به سادگی از آن می‌گذشت.",
+      options: ["درست", "نادرست"],
+      reportLabel: "درست/نادرست - رازی (صحیح: نادرست)"
+    },
+    {
+      id: 7,
+      lesson: "درک مطلب (درس ۵)",
+      type: "mcq",
+      instruction: "درستی یا نادرستی جملهٔ زیر را مشخص کنید:",
+      prompt: "داستان «چنار و کدوبن» از کتاب کلیله و دمنه انتخاب شده است.",
+      options: ["درست", "نادرست"],
+      reportLabel: "درست/نادرست - چنار و کدوبن (صحیح: نادرست)"
+    },
+    {
+      id: 8,
+      lesson: "معنی جمله (درس ۴)",
+      type: "textarea",
+      instruction: "معنی و مفهوم جملهٔ زیر را به زبان ساده بنویسید:",
+      prompt: "موش اگرچه با مردم هم‌خانه است، چون موذی است او را از خانه بیرون اندازند و در هلاک آن بکوشند.",
+      placeholder: "معنی جمله را به زبان ساده بنویسید...",
+      reportLabel: "معنی جمله (موش اگرچه با مردم هم‌خانه است...)"
+    },
+    {
+      id: 9,
+      lesson: "معنی بیت (درس ۵)",
+      type: "textarea",
+      instruction: "بیت زیر را به نثر (زبان ساده) بنویسید:",
+      prompt: "فردا که بر من و تو وزد باد مهرگان\nآنگه شود پدید که نامرد و مرد کیست",
+      placeholder: "معنی بیت را به زبان ساده بنویسید...",
+      reportLabel: "معنی بیت (فردا که بر من و تو وزد باد مهرگان...)"
+    },
+    {
+      id: 10,
+      lesson: "درک مطلب (درس ۳)",
+      type: "textarea",
+      instruction: "به پرسش زیر پاسخ کامل دهید:",
+      prompt: "زکریای رازی برای انتخاب محل ساختن بیمارستان چه پیشنهادی داشت؟",
+      placeholder: "پاسخ خود را بنویسید...",
+      reportLabel: "درک مطلب درس ۳ (پیشنهاد رازی برای محل بیمارستان)"
+    },
+    {
+      id: 11,
+      lesson: "درک مطلب (درس ۴)",
+      type: "textarea",
+      instruction: "به پرسش زیر پاسخ کامل دهید:",
+      prompt: "به نظر بازرگان، مردم در جست‌وجوی چه چیزهایی هستند؟",
+      placeholder: "پاسخ خود را بنویسید...",
+      reportLabel: "درک مطلب درس ۴ (نظر بازرگان درباره خواسته‌های مردم)"
+    },
+    {
+      id: 12,
+      lesson: "درک مطلب (درس ۵)",
+      type: "textarea",
+      instruction: "به پرسش زیر پاسخ کامل دهید:",
+      prompt: "چرا کدو پس از شنیدن سن چنار به او خندید؟",
+      placeholder: "پاسخ خود را بنویسید...",
+      reportLabel: "درک مطلب درس ۵ (علت خندیدن کدو به چنار)"
+    },
+    {
+      id: 13,
+      lesson: "قلمرو زبانی",
+      type: "subfields",
+      instruction: "از میان کلمات زیر، دو جفت مترادف و دو جفت متضاد پیدا کرده و بنویسید:",
+      prompt: "تنبل – سست – پیر – برنا – شروع – ابتدا – سرد – گرم",
+      fields: [
+        { label: "مترادف‌ها (هم‌معنی):", placeholder: "مثلاً: ... و ..." },
+        { label: "متضادها (مخالف):", placeholder: "مثلاً: ... و ..." }
+      ],
+      reportLabel: "مترادف و متضاد"
+    },
+    {
+      id: 14,
+      lesson: "قلمرو زبانی (انواع جمله)",
+      type: "subfields",
+      instruction: "نوع هر جمله را (خبری، پرسشی، امری یا عاطفی) انتخاب کنید:",
+      prompt: "نوع جمله‌های زیر را در کادرهای پایین مشخص کنید.",
+      fields: [
+        { label: "۱) علی دارد درس می‌خواند:", type: "select", options: ["خبری", "پرسشی", "امری", "عاطفی"] },
+        { label: "۲) وای چه کلاس مرتبی!", type: "select", options: ["خبری", "پرسشی", "امری", "عاطفی"] },
+        { label: "۳) امروز مدرسه می‌روی؟", type: "select", options: ["خبری", "پرسشی", "امری", "عاطفی"] },
+        { label: "۴) رضا آن در را باز کن.", type: "select", options: ["خبری", "پرسشی", "امری", "عاطفی"] }
+      ],
+      reportLabel: "انواع جمله (صحیح: خبری، عاطفی، پرسشی، امری)"
+    },
+    {
+      id: 15,
+      lesson: "قلمرو زبانی (واژه‌سازی)",
+      type: "subfields",
+      instruction: "با پسوند «گر» دو واژهٔ جدید بسازید و معنی هرکدام را بنویسید (مانند: کار + گر = کارگر):",
+      prompt: "در هر کادر، واژهٔ جدید و معنی آن را بنویسید.",
+      fields: [
+        { label: "مثال اول (واژه + معنی):", placeholder: "مثلاً: زرگر = کسی که با طلا زیورآلات می‌سازد" },
+        { label: "مثال دوم (واژه + معنی):", placeholder: "واژه دوم و معنی آن را بنویسید..." }
+      ],
+      reportLabel: "ساخت واژه با پسوند «گر»"
+    },
+    {
+      id: 16,
+      lesson: "قلمرو ادبی (کتاب‌شناسی)",
+      type: "subfields",
+      instruction: "نویسنده یا کتاب مرتبط با هر مورد را انتخاب کنید:",
+      prompt: "هر کتاب یا داستان را به گزینهٔ مرتبط وصل کنید.",
+      fields: [
+        { label: "شاهنامه:", type: "select", options: ["فردوسی", "ناصرخسرو", "کلیله و دمنه", "محمد عوفی"] },
+        { label: "سفرنامه:", type: "select", options: ["فردوسی", "ناصرخسرو", "کلیله و دمنه", "محمد عوفی"] },
+        { label: "شیر و گاو:", type: "select", options: ["فردوسی", "ناصرخسرو", "کلیله و دمنه", "محمد عوفی"] },
+        { label: "لباب‌الالباب:", type: "select", options: ["فردوسی", "ناصرخسرو", "کلیله و دمنه", "محمد عوفی"] }
+      ],
+      reportLabel: "کتاب و نویسنده (شاهنامه: فردوسی، سفرنامه: ناصرخسرو، شیر و گاو: کلیله و دمنه، لباب‌الالباب: محمد عوفی)"
+    },
+    {
+      id: 17,
+      lesson: "قلمرو ادبی (ردیف و قافیه)",
+      type: "subfields",
+      instruction: "ردیف و قافیه را در بیت زیر مشخص کنید:",
+      prompt: "توانا بود هر که دانا بود\nز دانش دل پیر برنا بود",
+      fields: [
+        { label: "ردیف:", placeholder: "ردیف بیت را بنویسید..." },
+        { label: "قافیه:", placeholder: "قافیه بیت را بنویسید..." }
+      ],
+      reportLabel: "ردیف و قافیه (ردیف: بود | قافیه: دانا، برنا)"
+    },
+    {
+      id: 18,
+      lesson: "قلمرو ادبی (ضرب‌المثل و شعر)",
+      type: "subfields",
+      instruction: "ضرب‌المثل و بیت زیر را کامل کنید:",
+      prompt: "الف) نابرده رنج، گنج ...................\nب) خرد رهنمای و خرد ................... / خرد دست گیرد به هر ................... سرای",
+      fields: [
+        { label: "تکمیل و مفهوم ضرب‌المثل «نابرده رنج، گنج...»:", placeholder: "ادامه و مفهوم ضرب‌المثل را بنویسید..." },
+        { label: "دو کلمهٔ جای خالی شعر «خرد رهنمای...»:", placeholder: "دو کلمه را به ترتیب بنویسید..." }
+      ],
+      reportLabel: "ضرب‌المثل و حفظ شعر (میسر نمی‌شود | دلگشای، دو)"
+    }
+  ];
+
+  let started = false, finished = false, isSubmitting = false;
+  let badCount = 0, seconds = MINUTES * 60, timerId = null;
+  let student = "", startTime = 0;
+  let shuffledList = [], currentIndex = 0;
+  let studentAnswers = {};
+  let lastViolationTime = 0;
+  let preparedReport = null;
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function openModal(title, text, onConfirm) {
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modalText").innerText = text;
+    document.getElementById("customModal").style.display = "flex";
+    const confirmBtn = document.getElementById("modalConfirmBtn");
+    const cancelBtn = document.getElementById("modalCancelBtn");
+
+    confirmBtn.onclick = () => {
+      document.getElementById("customModal").style.display = "none";
+      onConfirm();
+    };
+    cancelBtn.onclick = () => {
+      document.getElementById("customModal").style.display = "none";
+    };
+  }
+
+  function revealPrompt() {
+    document.getElementById("qPrompt").classList.add("revealed");
+    document.getElementById("revealBtn").classList.add("holding");
+  }
+  function hidePrompt() {
+    document.getElementById("qPrompt").classList.remove("revealed");
+    document.getElementById("revealBtn").classList.remove("holding");
+  }
+
+  function startExam() {
+    student = document.getElementById("userName").value.trim();
+    const errEl = document.getElementById("loginError");
+    if (!student) {
+      errEl.style.display = "block";
+      return;
+    }
+    errEl.style.display = "none";
+
+    started = true;
+    startTime = Date.now();
+    shuffledList = shuffleArray(allQuestions);
+    currentIndex = 0;
+
+    document.getElementById("step-login").classList.add("hidden");
+    document.getElementById("step-exam").classList.remove("hidden");
+    document.getElementById("showName").innerText = "دانش‌آموز: " + student;
+
+    document.getElementById("watermark").innerHTML = Array(40).fill(`<div class="wm-text">${student}</div>`).join("");
+    document.getElementById("promptWmOverlay").innerText = `${student}  •  ${student}  •  ${student}`;
+
+    const revealBtn = document.getElementById("revealBtn");
+    revealBtn.addEventListener("mousedown", revealPrompt);
+    revealBtn.addEventListener("touchstart", e => {
+      e.preventDefault();
+      revealPrompt();
+    }, { passive: false });
+    window.addEventListener("mouseup", hidePrompt);
+    window.addEventListener("touchend", hidePrompt);
+    window.addEventListener("touchcancel", hidePrompt);
+
+    renderCurrentQuestion();
+
+    timerId = setInterval(() => {
+      seconds--;
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      document.getElementById("timer").innerText = `${m}:${s}`;
+      if (seconds <= 0) {
+        saveCurrentAnswer();
+        finishExam("پایان زمان ۴۰ دقیقه‌ای آزمون");
+      }
+    }, 1000);
+  }
+
+  function attachAntiPaste(el) {
+    el.addEventListener("paste", e => e.preventDefault());
+    el.addEventListener("drop", e => e.preventDefault());
+  }
+
+  function renderCurrentQuestion() {
+    const q = shuffledList[currentIndex];
+    const total = shuffledList.length;
+
+    hidePrompt();
+    document.getElementById("qCounter").innerText = `سؤال ${currentIndex + 1} از ${total}`;
+    document.getElementById("qLesson").innerText = q.lesson;
+    document.getElementById("qInstruction").innerText = q.instruction;
+    document.getElementById("qPrompt").innerText = q.prompt;
+    document.getElementById("progressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+    const container = document.getElementById("answerContainer");
+    container.innerHTML = "";
+
+    if (q.type === "mcq") {
+      const list = document.createElement("div");
+      list.className = "options-list";
+      q.options.forEach(opt => {
+        const label = document.createElement("label");
+        label.className = "option-item";
+        label.innerHTML = `<input type="radio" name="mcqOpt" value="${opt}"><span>${opt}</span>`;
+        label.onclick = () => {
+          list.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+          label.classList.add("selected");
+          label.querySelector("input").checked = true;
+        };
+        list.appendChild(label);
+      });
+      container.appendChild(list);
+    } else if (q.type === "textarea") {
+      const ta = document.createElement("textarea");
+      ta.id = "ansTextarea";
+      ta.placeholder = q.placeholder || "پاسخ خود را بنویسید...";
+      attachAntiPaste(ta);
+      container.appendChild(ta);
+    } else if (q.type === "subfields") {
+      const wrap = document.createElement("div");
+      wrap.className = "subfields-list";
+      q.fields.forEach(f => {
+        const row = document.createElement("div");
+        row.className = "subfield-row";
+        const lbl = document.createElement("label");
+        lbl.innerText = f.label;
+        row.appendChild(lbl);
+
+        if (f.type === "select") {
+          const sel = document.createElement("select");
+          sel.dataset.fieldLabel = f.label;
+          sel.innerHTML = `<option value="">-- انتخاب کنید --</option>` +
+            f.options.map(o => `<option value="${o}">${o}</option>`).join("");
+          row.appendChild(sel);
+        } else {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.dataset.fieldLabel = f.label;
+          inp.placeholder = f.placeholder || "پاسخ را بنویسید...";
+          inp.autocomplete = "off";
+          attachAntiPaste(inp);
+          row.appendChild(inp);
+        }
+        wrap.appendChild(row);
+      });
+      container.appendChild(wrap);
+    }
+
+    const nextBtn = document.getElementById("nextBtn");
+    if (currentIndex === total - 1) {
+      nextBtn.innerText = "✅ پایان آزمون و ارسال پاسخ‌ها برای معلم";
+      nextBtn.classList.add("btn-finish");
+    } else {
+      nextBtn.innerText = "ثبت پاسخ و رفتن به سؤال بعدی ⬅️";
+      nextBtn.classList.remove("btn-finish");
+    }
+  }
+
+  function getCurrentAnswerValue() {
+    const q = shuffledList[currentIndex];
+    if (!q) return "";
+    if (q.type === "mcq") {
+      const checked = document.querySelector('input[name="mcqOpt"]:checked');
+      return checked ? checked.value : "";
+    }
+    if (q.type === "textarea") {
+      const ta = document.getElementById("ansTextarea");
+      return ta ? ta.value.trim() : "";
+    }
+    if (q.type === "subfields") {
+      const inputs = document.querySelectorAll("#answerContainer input, #answerContainer select");
+      const parts = [];
+      let hasAny = false;
+      inputs.forEach(el => {
+        const val = el.value.trim();
+        if (val) hasAny = true;
+        parts.push(`${el.dataset.fieldLabel} ${val || "---"}`);
+      });
+      return hasAny ? parts.join(" | ") : "";
+    }
+    return "";
+  }
+
+  function saveCurrentAnswer() {
+    if (currentIndex < shuffledList.length) {
+      const q = shuffledList[currentIndex];
+      studentAnswers[q.id] = getCurrentAnswerValue();
+    }
+  }
+
+  function proceedNext() {
+    saveCurrentAnswer();
+    if (currentIndex < shuffledList.length - 1) {
+      currentIndex++;
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      openModal(
+        "ثبت نهایی آزمون",
+        "آیا از پایان آزمون و ارسال پاسخ‌ها برای آموزگار مطمئن هستید؟",
+        () => finishExam("تکمیل آزمون توسط دانش‌آموز")
+      );
+    }
+  }
+
+  function handleNextClick() {
+    const val = getCurrentAnswerValue();
+    if (!val) {
+      openModal(
+        "پاسخ خالی است!",
+        "شما هنوز پاسخی برای این سؤال ثبت نکرده‌اید و امکان بازگشت وجود ندارد. آیا مطمئن هستید که می‌خواهید رد شوید؟",
+        proceedNext
+      );
+    } else {
+      proceedNext();
+    }
+  }
+
+  function closeShield() {
+    document.getElementById("shield").style.display = "none";
+  }
+
+  function catchCheat() {
+    if (!started || finished || isSubmitting) return;
+    hidePrompt();
+
+    const now = Date.now();
+    if (now - lastViolationTime < 2000) return;
+    lastViolationTime = now;
+
+    badCount++;
+    document.getElementById("badCount").innerText = badCount;
+
+    if (badCount >= MAX_VIOLATIONS) {
+      saveCurrentAnswer();
+      document.getElementById("shield").style.display = "none";
+      finishExam("بسته شدن خودکار به دلیل ۲ بار خروج غیرمجاز از صفحه آزمون");
+      return;
+    }
+
+    document.getElementById("shieldMsg").innerText =
+      `خروج شماره ${badCount} از ${MAX_VIOLATIONS} ثبت شد! در صورت خروج مجدد (بار دوم)، آزمون شما خودکار بسته و ارسال می‌شود.`;
+    document.getElementById("shield").style.display = "flex";
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden || document.visibilityState === "hidden") {
+      catchCheat();
+    }
+  });
+  window.addEventListener("pagehide", catchCheat);
+
+  document.addEventListener("keydown", e => {
+    if (
+      e.key === "PrintScreen" ||
+      (e.ctrlKey && ["c", "v", "u", "s", "p"].includes(e.key.toLowerCase())) ||
+      e.key === "F12"
+    ) {
+      e.preventDefault();
+      catchCheat();
+    }
+  });
+
+  function formatDuration(totalSec) {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${mins} دقیقه و ${secs} ثانیه`;
+  }
+
+  function finishExam(reason) {
+    if (finished) return;
+    finished = true;
+    isSubmitting = true;
+    clearInterval(timerId);
+    document.getElementById("shield").style.display = "none";
+    document.getElementById("customModal").style.display = "none";
+
+    const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+    const durationText = formatDuration(elapsedSec);
+
+    let reportLines = [];
+    let answeredCount = 0;
+
+    allQuestions.forEach(item => {
+      const val = (studentAnswers[item.id] || "").trim();
+      if (val) answeredCount++;
+      reportLines.push(`${item.id}. ${item.reportLabel}\n   پاسخ: ${val || "---"}`);
+    });
+
+    const fullText =
+      `نام و نام خانوادگی: ${student}\n` +
+      `مدت زمان مصرفی: ${durationText}\n` +
+      `تعداد پاسخ‌ها: ${answeredCount} از ${allQuestions.length}\n` +
+      `خروج غیرمجاز: ${badCount} از ${MAX_VIOLATIONS}\n` +
+      `وضعیت پایان: ${reason}\n` +
+      `-----------------------------------\n` +
+      reportLines.join("\n\n");
+
+    preparedReport = {
+      student,
+      durationText,
+      answeredCount,
+      reason,
+      fullText
+    };
+
+    document.getElementById("step-exam").classList.add("hidden");
+    document.getElementById("step-end").classList.remove("hidden");
+
+    submitToWeb3Forms(false);
+  }
+
+  async function submitToWeb3Forms(isManualRetry) {
+    const titleEl = document.getElementById("endTitle");
+    const msgEl = document.getElementById("endMsg");
+    const fallbackEl = document.getElementById("fallbackActions");
+
+    fallbackEl.classList.add("hidden");
+    titleEl.innerText = isManualRetry ? "⏳ در حال تلاش مجدد برای ارسال..." : "⏳ در حال ارسال پاسخ‌ها برای آموزگار...";
+    msgEl.innerText = "لطفاً چند ثانیه صفحه را نبندید...";
+
+    const maxAttempts = isManualRetry ? 1 : 2;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        const formData = new FormData();
+        formData.append("access_key", ACCESS_KEY);
+        formData.append("subject", `آزمون فارسی فصل دوم (۱۸ سوال) - ${preparedReport.student}`);
+        formData.append("from_name", "آزمون آنلاین فارسی پنجم");
+        formData.append("name", preparedReport.student);
+        formData.append("message", preparedReport.fullText);
+
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Accept": "application/json"
+          },
+          body: formData
+        });
+
+        const rawText = await response.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch (e) {
+          throw new Error("پاسخ نامعتبر از سرور");
+        }
+
+        if (response.ok && data.success) {
+          titleEl.innerText = "✅ برگه آزمون با موفقیت برای آموزگار ارسال شد";
+          msgEl.innerHTML =
+            `${preparedReport.student} عزیز، پاسخ‌های شما ثبت شد.<br>` +
+            `<strong>وضعیت ثبت:</strong> ${preparedReport.reason}<br>` +
+            `<strong>زمان مصرف‌شده:</strong> ${preparedReport.durationText}<br>` +
+            `<strong>تعداد سؤالات پاسخ‌داده‌شده:</strong> ${preparedReport.answeredCount} از ${allQuestions.length}`;
+          return;
+        } else {
+          if (attempt === maxAttempts) {
+            titleEl.innerText = "❌ خطا در ثبت پاسخ‌ها";
+            msgEl.innerText = `پیام سرور: ${data.message || "خطای نامشخص"} — لطفاً دکمه تلاش مجدد یا کپی پاسخ‌ها را بزنید.`;
+            fallbackEl.classList.remove("hidden");
+          }
+        }
+      } catch (err) {
+        if (attempt < maxAttempts) {
+          await new Promise(r => setTimeout(r, 1500));
+        } else {
+          titleEl.innerText = "❌ خطا در اتصال به سرور ارسال";
+          msgEl.innerText = "اتصال اینترنت ناپایدار است یا سرور ارسال پاسخ نداد. روی «تلاش مجدد» بزنید یا متن پاسخ‌ها را کپی کرده و در ایتا برای معلم بفرستید.";
+          fallbackEl.classList.remove("hidden");
+        }
+      }
+    }
+  }
+
+  function copyReportFallback() {
+    if (!preparedReport) return;
+    navigator.clipboard.writeText(preparedReport.fullText).then(() => {
+      document.getElementById("copyStatus").innerText = "✅ متن کامل پاسخ‌ها کپی شد؛ اکنون می‌توانید آن را در ایتا برای معلم بفرستید.";
+    }).catch(() => {
+      document.getElementById("copyStatus").innerText = "لطفاً از این صفحه اسکرین‌شات بگیرید و برای معلم ارسال کنید.";
+    });
+  }
+</script>
+</body>
+</html>
